@@ -30,3 +30,10 @@ exclude:
   - README.md
   - lefthook.yml
   - vendor/
+
+# Default share image for link previews (og:image).
+defaults:
+  - scope:
+      path: ""
+    values:
+      image: /assets/images/me.png
