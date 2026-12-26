@@ -5,7 +5,6 @@ description: >-
 author: Lukas Krappmann
 lang: en
 url: "https://krapluka.github.io"
-baseurl: ""
 
 # Social (used by the theme's footer and by jekyll-seo-tag)
 github_username: krapluka

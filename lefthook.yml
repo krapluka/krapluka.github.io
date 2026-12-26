@@ -8,6 +8,8 @@ commit-msg:
       # Conventional-commit check on the first line of the message.
       run: |
         msg=$(head -n1 {1})
+        # Git writes these messages itself, so let them through.
+        echo "$msg" | grep -qE '^(Merge|Revert|fixup!|squash!) ' && exit 0
         pattern="^(feat|fix|docs|style|refactor|perf|test|build|ci|chore|revert)(\([a-z0-9-]+\))?!?: .+"
         if ! echo "$msg" | grep -qE "$pattern"; then
           echo ""
@@ -23,6 +25,7 @@ commit-msg:
 pre-push:
   commands:
     branch-name:
+      # shortcut: checks the checked-out branch, not the pushed ref; read pushed refs from stdin if that ever matters.
       run: |
         branch=$(git rev-parse --abbrev-ref HEAD)
         pattern="^(feature|fix|hotfix|refactor|chore|docs|test|experiment)\/[a-z0-9][a-z0-9\-]*$"
