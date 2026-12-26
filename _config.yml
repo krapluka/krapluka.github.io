@@ -1,0 +1,33 @@
+# Site settings
+title: Lukas Krappmann
+description: >-
+  A place for my mind to go down rabbit holes.
+author: Lukas Krappmann
+lang: en
+url: "https://krapluka.github.io"
+baseurl: ""
+
+# Social (used by the theme's footer and by jekyll-seo-tag)
+github_username: krapluka
+linkedin_username: lukas-krappmann
+
+# Blog
+permalink: /:year/:month/:day/:title/
+timezone: Europe/Berlin
+
+# Theme: swap this line to change the look. Content only uses the
+# standard layouts (home, page, post), so it carries over between themes.
+theme: minima
+
+# All plugins below are supported by the classic GitHub Pages build.
+plugins:
+  - jekyll-feed
+  - jekyll-seo-tag
+  - jekyll-sitemap
+
+exclude:
+  - Gemfile
+  - Gemfile.lock
+  - README.md
+  - lefthook.yml
+  - vendor/

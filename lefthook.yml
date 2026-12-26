@@ -1,0 +1,41 @@
+# Git hooks, installed by `lefthook install` (lefthook is a single Go binary).
+min_version: 1.5.4
+colors: false
+
+commit-msg:
+  commands:
+    conventional:
+      # Conventional-commit check on the first line of the message.
+      run: |
+        msg=$(head -n1 {1})
+        pattern="^(feat|fix|docs|style|refactor|perf|test|build|ci|chore|revert)(\([a-z0-9-]+\))?!?: .+"
+        if ! echo "$msg" | grep -qE "$pattern"; then
+          echo ""
+          echo "ERROR: Commit message '$msg' is not a conventional commit."
+          echo ""
+          echo "Expected: <type>(<scope>)?: <description>"
+          echo "Types:    feat, fix, docs, style, refactor, perf, test, build, ci, chore, revert"
+          echo "Example:  feat: add about page"
+          echo ""
+          exit 1
+        fi
+
+pre-push:
+  commands:
+    branch-name:
+      run: |
+        branch=$(git rev-parse --abbrev-ref HEAD)
+        pattern="^(feature|fix|hotfix|refactor|chore|docs|test|experiment)\/[a-z0-9][a-z0-9\-]*$"
+        if [ "$branch" = "main" ] || [ "$branch" = "develop" ]; then
+          exit 0
+        fi
+        if ! echo "$branch" | grep -qE "$pattern"; then
+          echo ""
+          echo "ERROR: Branch name '$branch' does not follow the convention."
+          echo ""
+          echo "Expected: <type>/<scope>-<description>"
+          echo "Types:    feature, fix, hotfix, refactor, chore, docs, test, experiment"
+          echo "Example:  feature/supply-risk-monitor"
+          echo ""
+          exit 1
+        fi
